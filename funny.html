@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate Roast Quiz 🔥😈</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0a0a0a, #3a0ca3, #7209b7, #f72585);
+        background-size: 400% 400%;
+        animation: bgAnim 10s infinite alternate ease-in-out;
+        color: white;
+        text-align: center;
+    }
+
+    @keyframes bgAnim {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .quiz-box {
+        width: 90%;
+        max-width: 550px;
+        margin: 70px auto;
+        padding: 35px;
+        border-radius: 25px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+        animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+        font-size: 35px;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #00f5d4, #ff00c8, #f72585);
+        background-clip: text;
+        color: transparent;
+        animation: glowText 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes glowText {
+        from { text-shadow: 0 0 10px #ff00c8; }
+        to { text-shadow: 0 0 25px #00f5d4; }
+    }
+
+    .option-btn {
+        width: 100%;
+        padding: 15px;
+        margin: 12px 0;
+        font-size: 18px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: linear-gradient(90deg, #4cc9f0, #4361ee);
+        color: white;
+        transition: 0.3s;
+        box-shadow: 0 0 8px #4cc9f0;
+    }
+
+    .option-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 15px #4895ef;
+    }
+
+    #nextBtn {
+        display: none;
+        width: 100%;
+        padding: 15px;
+        margin-top: 20px;
+        font-size: 20px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(90deg, #06d6a0, #00f5d4);
+        cursor: pointer;
+        color: black;
+        font-weight: bold;
+        box-shadow: 0 0 10px #06d6a0;
+        transition: 0.3s;
+    }
+
+    #nextBtn:hover {
+        transform: scale(1.06);
+        box-shadow: 0 0 20px #00f5d4;
+    }
+
+    .shake {
+        animation: shakeAnim 0.4s ease;
+    }
+
+    @keyframes shakeAnim {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        50% { transform: translateX(10px); }
+        75% { transform: translateX(-10px); }
+        100% { transform: translateX(0); }
+    }
+
+    #roast {
+        font-size: 22px;
+        margin-top: 20px;
+        min-height: 60px;
+        line-height: 1.4;
+        animation: fadeIn 0.5s ease;
+        transition: all 0.3s ease;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box" id="quizBox">
+    <h1>🔥 ULTIMATE ROAST QUIZ 🔥</h1>
+
+    <p id="question" style="font-size: 22px; margin-bottom: 20px;"></p>
+
+    <div id="options"></div>
+
+    <p id="roast"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+</div>
+
+<script>
+const questions = [
+    { q: "What is the capital of France?", options: ["Paris", "London", "Your brain"], answer: 0 },
+    { q: "Which number is even?", options: ["7", "10", "9"], answer: 1 },
+    { q: "Choose the correct spelling:", options: ["Beutiful", "Beautiful", "Beautifull"], answer: 1 },
+    { q: "Who wrote 'Romeo and Juliet'?", options: ["Shakespeare", "Elon Musk", "You (LOL)"], answer: 0 },
+    { q: "What is 5 + 3?", options: ["6", "8", "10"], answer: 1 },
+    { q: "Which planet is the Red Planet?", options: ["Venus", "Jupiter", "Mars"], answer: 2 }
+];
+
+const savageRoasts = [
+    "Wrong! That answer fell harder than your grades 📉😂",
+    "Incorrect! Your brain is running on 2G mode 💀📶",
+    "Nope! Even a rock would've guessed better 🪨🤣",
+    "Bruh. That was so wrong it created a new dimension of stupidity 🌌💀",
+    "Wrong! You're speedrunning failure any% 🏃‍♂️⚡💀",
+    "Incorrect! My pet goldfish has higher IQ 🐟🧠",
+    "Nope! That answer needs thoughts and prayers 🙏😭",
+    "Historic failure detected. Archaeologists are shocked 🏺💀"
+];
+
+const compliments = [
+    "Correct! A miracle just happened 😎✨",
+    "Nice! Your brain finally woke up 🧠⚡",
+    "Correct! I’m impressed… kinda 😏",
+    "Yesss! Einstein would casually nod at you 😌"
+];
+
+let index = 0;
+let answered = false;
+
+function loadQuestion() {
+    const q = questions[index];
+    document.getElementById("question").innerText = q.q;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    const roastBox = document.getElementById("roast");
+    roastBox.innerText = "";
+    roastBox.style.textShadow = "";
+    document.getElementById("nextBtn").style.display = "none";
+    answered = false;
+
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i);
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(i) {
+    if (answered) return;
+    answered = true;
+
+    const roastBox = document.getElementById("roast");
+
+    if (i === questions[index].answer) {
+        roastBox.innerText = compliments[Math.floor(Math.random() * compliments.length)];
+        roastBox.style.color = "#00ffb3"; // correct
+        roastBox.style.textShadow = "0 0 8px #00ffb3"; // green glow
+    } else {
+        roastBox.innerText = savageRoasts[Math.floor(Math.random() * savageRoasts.length)];
+        roastBox.style.color = "black"; // black text
+        roastBox.style.textShadow = "0 0 3px white, 0 0 6px gray"; // glow for visibility
+        document.getElementById("quizBox").classList.add("shake");
+        setTimeout(() => document.getElementById("quizBox").classList.remove("shake"), 500);
+    }
+
+    document.getElementById("nextBtn").style.display = "block";
+}
+
+function nextQuestion() {
+    index++;
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        endQuiz();
+    }
+}
+
+function endQuiz() {
+    document.getElementById("question").innerText = "";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const roastBox = document.getElementById("roast");
+    roastBox.innerHTML =
+        "🔥 QUIZ FINISHED! 🔥<br><br>" +
+        "If you failed: May God have mercy on your brain 😭💀<br>" +
+        "If you passed: Okay genius, calm down 😎✨";
+    roastBox.style.color = "#ffffff";
+    roastBox.style.textShadow = "0 0 10px #ffffff, 0 0 20px #ff00c8";
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
